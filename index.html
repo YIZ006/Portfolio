@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phạm Minh Chiến (pmchien.cv) — Full-Stack, Mobile &amp; AI Systems Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio cá nhân của Phạm Minh Chiến (Chiến Phạm) — Full-Stack & Mobile Developer, sinh viên Tự động hóa @ HUST, xây dựng hệ thống AI và hạ tầng self-hosted."
+  />
+  <meta name="author" content="Phạm Minh Chiến" />
+  <meta name="theme-color" content="#0B0F19" />
+  <link rel="canonical" href="https://pmchien.cv/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Open Graph / Social Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pmchien.cv/" />
+  <meta property="og:title" content="Phạm Minh Chiến — Full-Stack, Mobile &amp; AI Systems Portfolio" />
+  <meta
+    property="og:description"
+    content="Full-Stack & Mobile Developer | Automation Engineering Student @ HUST | AI Tooling & Self-Hosted Systems Builder."
+  />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="pmchien.cv" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Phạm Minh Chiến — Full-Stack, Mobile &amp; AI Systems Portfolio" />
+  <meta
+    name="twitter:description"
+    content="Full-Stack & Mobile Developer | Automation Engineering Student @ HUST | AI Tooling & Self-Hosted Systems Builder."
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="motion.css" />
+
+  <!-- Structured Data (JSON-LD Person Schema) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Phạm Minh Chiến",
+      "alternateName": "Chiến Phạm",
+      "url": "https://pmchien.cv",
+      "email": "mailto:phamc13579@gmail.com",
+      "jobTitle": "Full-Stack & Mobile Developer",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Hanoi University of Science and Technology (HUST)"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Hanoi",
+        "addressCountry": "VN"
+      },
+      "sameAs": [
+        "https://github.com/YIZ006",
+        "https://vn.linkedin.com/in/chi%E1%BA%BFn-ph%E1%BA%A1m-5808a13a5",
+        "https://ieltshsk.me"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <!-- Preloader Curtain (ShieldLink-inspired, skips automatically for reduced-motion) -->
+  <div id="pmc-preloader" class="pmc-preloader" role="progressbar" aria-label="Loading portfolio">
+    <div class="pmc-preloader-logo-wrap" aria-hidden="true">
+      <span class="pmc-preloader-monogram mono">PMC</span>
+    </div>
+    <div id="pmc-preloader-pct" class="pmc-preloader-pct font-display">18%</div>
+    <div class="pmc-preloader-bar-track">
+      <div id="pmc-preloader-fill" class="pmc-preloader-bar-fill"></div>
+    </div>
+    <div id="pmc-preloader-status" class="pmc-preloader-status mono">Initializing pmchien.cv...</div>
+  </div>
+
+  <!-- Right-edge Scroll Progress Rail -->
+  <div class="pmc-scroll-rail" aria-hidden="true">
+    <div id="pmc-scroll-rail-fill" class="pmc-scroll-rail-fill"></div>
+  </div>
+
+  <!-- Circular Back-to-Top Ring -->
+  <button type="button" id="pmc-back-top" class="pmc-back-top" aria-label="Về đầu trang" title="Về đầu trang">
+    <svg class="pmc-ring" viewBox="0 0 50 50" aria-hidden="true">
+      <circle class="ring-track" cx="25" cy="25" r="22"></circle>
+      <circle id="pmc-ring-progress" class="ring-progress" cx="25" cy="25" r="22"></circle>
+    </svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+
+  <div class="page-shell">
+    <div class="soc-grid-bg" aria-hidden="true"></div>
+    <div class="glow glow-top-left" aria-hidden="true"></div>
+    <div class="glow glow-hero-center" aria-hidden="true"></div>
+    <div class="glow glow-mid-right" aria-hidden="true"></div>
+    <div class="glow glow-bottom" aria-hidden="true"></div>
+
+    <!-- Sticky Navbar -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="#top" class="brand js-smooth-anchor" aria-label="pmchien.cv home">
+          <span class="brand-badge mono">PMC</span>
+          <span class="brand-text">pmchien<span class="brand-tld">.cv</span></span>
+          <span class="status-dot" title="Open to Internship"></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#tong-quan" class="js-smooth-anchor" data-i18n="nav.overview">Tổng quan</a>
+          <a href="#du-an" class="js-smooth-anchor" data-i18n="nav.projects">Dự án</a>
+          <a href="#kien-truc" class="js-smooth-anchor" data-i18n="nav.architecture">Kiến trúc</a>
+          <a href="#kinh-nghiem" class="js-smooth-anchor" data-i18n="nav.experience">Kinh nghiệm</a>
+          <a href="#ky-nang" class="js-smooth-anchor" data-i18n="nav.skills">Kỹ năng</a>
+          <a href="#lien-he" class="js-smooth-anchor" data-i18n="nav.contact">Liên hệ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" id="lang-toggle" class="chip-btn mono" aria-label="Switch language">VI / EN</button>
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Dark / Light mode">
+            <svg id="theme-icon-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg id="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+          <a href="https://github.com/YIZ006" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-light magnetic-btn">
+            <span>GitHub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="page-main">
+      <!-- Hero Section -->
+      <section id="tong-quan" class="hero container">
+        <canvas id="hero-mesh-canvas" class="pmc-hero-canvas" aria-hidden="true"></canvas>
+
+        <div class="hero-content">
+          <div class="announce-pill">
+            <span class="pill-tag mono">HUST · K68/Y3</span>
+            <span id="hero-availability">Sẵn sàng cho cơ hội Thực tập / Kiến tập</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            Xây dựng hệ thống <span class="pmc-highlight-mark">thực chiến</span>
+            <span class="hero-title-sub">
+              từ web đến
+              <span class="pmc-underline-wrap">
+                phần cứng
+                <svg class="pmc-hand-underline" viewBox="0 0 380 14" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M4 9 C95 2, 235 12, 376 5" />
+                </svg>
+              </span>
+            </span>
+          </h1>
+
+          <p id="hero-identity" class="hero-identity mono"></p>
+          <p id="hero-summary" class="hero-sub"></p>
+
+          <div class="hero-cta-row">
+            <a href="#du-an" class="btn btn-lg btn-light js-smooth-anchor magnetic-btn" data-i18n="hero.ctaProjects">Khám phá Dự án ↓</a>
+            <a href="#lien-he" class="btn btn-lg btn-outline js-smooth-anchor magnetic-btn" data-i18n="hero.ctaContact">Liên hệ trực tiếp</a>
+            <a id="hero-github-link" href="https://github.com/YIZ006" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-ghost magnetic-btn">
+              <span class="mono">@YIZ006</span> ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Bento Profile Summary Grid -->
+        <div class="bento-profile-grid">
+          <article class="glass-card spotlight-card bento-card">
+            <div class="bento-kicker mono" data-i18n="bento.eduLabel">HỌC VẤN</div>
+            <h2 id="edu-school" class="bento-heading">Đại học Bách khoa Hà Nội (HUST)</h2>
+            <p id="edu-major" class="bento-copy"></p>
+            <div class="bento-meta-row">
+              <span class="status-badge tone-cyan mono">GPA: <strong id="edu-gpa">3.02 / 4.0</strong></span>
+              <span id="edu-location" class="status-badge tone-neutral mono">Hà Nội, Việt Nam</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card bento-card">
+            <div class="bento-kicker mono" data-i18n="bento.langLabel">NGÔN NGỮ</div>
+            <ul id="languages-list" class="lang-list"></ul>
+          </article>
+
+          <article class="glass-card spotlight-card bento-card">
+            <div class="bento-kicker mono" data-i18n="bento.focusLabel">TRỌNG TÂM KỸ THUẬT</div>
+            <p id="bento-headline-text" class="bento-copy"></p>
+            <div class="bento-meta-row">
+              <span class="status-badge tone-pink mono">Full-Stack · Mobile</span>
+              <span class="status-badge tone-safe mono">AI · Self-Hosted</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Infinite Highlight Marquee -->
+        <div class="pmc-marquee-section" aria-label="Highlights ticker">
+          <div class="pmc-marquee-label mono" data-i18n="marquee.label">SYSTEMS &amp; PROJECTS SNAPSHOT</div>
+          <div id="pmc-marquee-track" class="pmc-marquee-track"></div>
+        </div>
+      </section>
+
+      <!-- Engineering Philosophy Word Reveal -->
+      <section class="philosophy-section container">
+        <div class="philosophy-card glass-card">
+          <span class="section-kicker mono" data-i18n="philosophy.kicker">ENGINEERING APPROACH</span>
+          <p id="philosophy-text" class="pmc-reveal-words philosophy-quote"></p>
+        </div>
+      </section>
+
+      <!-- Projects Catalog -->
+      <section id="du-an" class="section container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker mono" data-i18n="projects.kicker">SELECTED WORK (07)</span>
+            <h2 class="section-title" data-i18n="projects.title">Dự án Nổi bật &amp; Hệ thống đã xây dựng</h2>
+            <p class="section-sub" data-i18n="projects.subtitle">
+              Lọc theo lĩnh vực hoặc mở từng thẻ để xem kiến trúc, vai trò và các điểm nhấn kỹ thuật.
+            </p>
+          </div>
+          <div id="project-filters" class="filter-bar" role="tablist" aria-label="Filter projects by category"></div>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </section>
+
+      <!-- Interactive Systems Architecture Node Graph -->
+      <section id="kien-truc" class="section container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker mono" data-i18n="arch.kicker">INTERACTIVE PIPELINE</span>
+            <h2 class="section-title" data-i18n="arch.title">Luồng Kiến trúc &amp; Hạ tầng Vận hành</h2>
+            <p id="arch-summary" class="section-sub"></p>
+          </div>
+          <div id="arch-mode-buttons" class="filter-bar"></div>
+        </div>
+
+        <div class="arch-stage glass-card">
+          <svg class="arch-lines" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true">
+            <path class="pmc-bezier-pulse" data-pair="0-1" d="M 160 64 C 240 64, 260 64, 340 64" />
+            <path class="pmc-bezier-pulse" data-pair="1-2" d="M 500 64 C 580 64, 600 64, 680 64" />
+            <path class="pmc-bezier-pulse" data-pair="3-4" d="M 160 158 C 240 158, 260 158, 340 158" />
+            <path class="pmc-bezier-pulse" data-pair="4-5" d="M 500 158 C 580 158, 600 158, 680 158" />
+            <path class="pmc-bezier-pulse" data-pair="1-4" d="M 420 96 C 420 120, 420 124, 420 140" />
+            <path class="pmc-bezier-pulse" data-pair="2-3" d="M 800 96 C 640 124, 360 112, 200 140" />
+          </svg>
+          <div id="arch-nodes-grid" class="arch-nodes-grid"></div>
+        </div>
+      </section>
+
+      <!-- Experience & Activities Timeline -->
+      <section id="kinh-nghiem" class="section container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker mono" data-i18n="exp.kicker">EXPERIENCE &amp; ACTIVITIES</span>
+            <h2 class="section-title" data-i18n="exp.title">Kinh nghiệm, Cuộc thi &amp; Hoạt động</h2>
+          </div>
+        </div>
+        <div id="experience-timeline" class="timeline-list"></div>
+      </section>
+
+      <!-- Tech Stack Matrix -->
+      <section id="ky-nang" class="section container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker mono" data-i18n="skills.kicker">TECH STACK MATRIX</span>
+            <h2 class="section-title" data-i18n="skills.title">Công nghệ &amp; Công cụ sử dụng thực tế</h2>
+          </div>
+        </div>
+        <div id="skills-grid" class="skills-grid"></div>
+      </section>
+
+      <!-- Closing 3D Emblem & Contact -->
+      <section id="lien-he" class="section container contact-section">
+        <div class="closing-stage glass-card">
+          <canvas id="pmc-closing-canvas" class="pmc-closing-canvas" width="440" height="200" aria-hidden="true"></canvas>
+          <span class="section-kicker mono" data-i18n="contact.kicker">GET IN TOUCH</span>
+          <h2 class="closing-title" data-i18n="contact.title">Kết nối &amp; Trao đổi cơ hội Thực tập</h2>
+          <p id="contact-subtitle" class="closing-sub" data-i18n="contact.subtitle">
+            Mở tìm cơ hội thực tập / kiến tập Software Engineering, Full-Stack, Mobile hoặc AI Application tại Hà Nội và Remote.
+          </p>
+
+          <div id="contact-cards" class="contact-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="mono footer-copy">
+          © <span id="footer-year"></span> Phạm Minh Chiến · <a href="https://pmchien.cv" class="footer-link">pmchien.cv</a>
+        </div>
+        <div class="footer-links mono">
+          <a href="https://github.com/YIZ006" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://vn.linkedin.com/in/chi%E1%BA%BFn-ph%E1%BA%A1m-5808a13a5" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:phamc13579@gmail.com">Email</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div id="modal-project-meta" class="modal-meta mono"></div>
+          <h3 id="modal-project-title" class="modal-title"></h3>
+        </div>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-project-desc" class="modal-desc"></p>
+        <div class="modal-block">
+          <h4 class="modal-block-label mono" data-i18n="modal.highlights">ĐIỂM NỔI BẬT</h4>
+          <ul id="modal-project-highlights" class="modal-highlights"></ul>
+        </div>
+        <div class="modal-block">
+          <h4 class="modal-block-label mono" data-i18n="modal.stack">TECH STACK</h4>
+          <div id="modal-project-stack" class="tag-list"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-md btn-light hidden">
+          <span data-i18n="modal.visitLive">Mở Live Site</span> ↗
+        </a>
+        <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-md btn-outline">
+          <span data-i18n="modal.viewRepo">Xem GitHub</span> ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <script src="data/portfolio.js"></script>
+  <script src="app.js"></script>
+  <script src="motion.js"></script>
+</body>
+</html>
