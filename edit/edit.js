@@ -100,6 +100,24 @@
       .replace(/^-+|-+$/g, "") || "project-" + Date.now();
   }
 
+  function splitOutsideParens(str) {
+    const out = [];
+    let cur = "";
+    let depth = 0;
+    for (const ch of String(str || "")) {
+      if (ch === "(") depth++;
+      else if (ch === ")" && depth > 0) depth--;
+      if (ch === "," && depth === 0) {
+        if (cur.trim()) out.push(cur.trim());
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
   /* Bind Profile Fields */
   function renderProfileTab() {
     const { profile, meta } = state;
@@ -444,10 +462,7 @@
           } else if (key === "repoUrl") {
             proj.repoUrl = val.trim() || "https://github.com/YIZ006";
           } else if (key === "techStack") {
-            proj.techStack = val
-              .split(",")
-              .map((s) => s.trim())
-              .filter(Boolean);
+            proj.techStack = splitOutsideParens(val);
           } else if (key.startsWith("highlights.")) {
             const lang = key.split(".")[1];
             proj.highlights = proj.highlights || { vi: [], en: [] };
@@ -553,8 +568,12 @@
           (grp, idx) => `
           <div class="item-box" data-skill-idx="${idx}">
             <div class="item-box-head">
-              <span class="item-box-title mono">[${escapeHtml(grp.code)}] ${escapeHtml(grp.label?.vi)}</span>
-              <button type="button" class="btn btn-sm btn-outline btn-danger js-del-skill">Xóa</button>
+              <span class="item-box-title mono js-skill-heading">[${escapeHtml(grp.code)}] ${escapeHtml(grp.label?.vi)}</span>
+              <div class="item-box-actions">
+                <button type="button" class="btn btn-sm btn-ghost js-move-skill" data-dir="-1" ${idx === 0 ? "disabled" : ""}>↑</button>
+                <button type="button" class="btn btn-sm btn-ghost js-move-skill" data-dir="1" ${idx === state.skillsMatrix.length - 1 ? "disabled" : ""}>↓</button>
+                <button type="button" class="btn btn-sm btn-outline btn-danger js-del-skill">Xóa</button>
+              </div>
             </div>
             <div class="form-grid-3">
               <label class="field">
@@ -571,7 +590,7 @@
               </label>
             </div>
             <label class="field">
-              <span class="field-label">Danh sách kỹ năng (ngăn cách bởi dấu phẩy)</span>
+              <span class="field-label">Danh sách kỹ năng (ngăn cách bởi dấu phẩy ngoài ngoặc)</span>
               <input type="text" data-sk="items" value="${escapeHtml((grp.items || []).join(", "))}" />
             </label>
           </div>`
@@ -581,6 +600,18 @@
       skillsList.querySelectorAll("[data-skill-idx]").forEach((box) => {
         const idx = Number(box.getAttribute("data-skill-idx"));
         const grp = state.skillsMatrix[idx];
+
+        box.querySelectorAll(".js-move-skill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const dir = Number(btn.getAttribute("data-dir"));
+            const target = idx + dir;
+            if (target < 0 || target >= state.skillsMatrix.length) return;
+            const [moved] = state.skillsMatrix.splice(idx, 1);
+            state.skillsMatrix.splice(target, 0, moved);
+            saveDraftQuiet();
+            renderExpSkillsTab();
+          });
+        });
 
         box.querySelector(".js-del-skill")?.addEventListener("click", () => {
           state.skillsMatrix.splice(idx, 1);
@@ -593,15 +624,14 @@
             const key = input.getAttribute("data-sk");
             if (key === "code") grp.code = input.value;
             else if (key === "items") {
-              grp.items = input.value
-                .split(",")
-                .map((s) => s.trim())
-                .filter(Boolean);
+              grp.items = splitOutsideParens(input.value);
             } else {
               const [objKey, lang] = key.split(".");
               grp[objKey] = grp[objKey] || { vi: "", en: "" };
               grp[objKey][lang] = input.value;
             }
+            const headingEl = box.querySelector(".js-skill-heading");
+            if (headingEl) headingEl.textContent = `[${grp.code}] ${grp.label?.vi || ""}`;
             saveDraftQuiet();
           });
         });

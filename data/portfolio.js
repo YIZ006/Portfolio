@@ -443,28 +443,50 @@ window.PORTFOLIO_DATA = {
 
   skillsMatrix: [
     {
+      id: "frontend-web",
+      label: { vi: "Frontend Web", en: "Frontend Web" },
+      code: "01",
+      items: [
+        "SPA / React",
+        "ASP.NET Core + Blazor (PWA)",
+        "Realtime UI (HTML5 / CSS3 / Vanilla JS)",
+        "Server-side Rendering (EJS, JSP, JSTL)"
+      ]
+    },
+    {
       id: "frontend-mobile",
       label: { vi: "Frontend & Mobile", en: "Frontend & Mobile" },
-      code: "01",
+      code: "02",
       items: ["React", "Tailwind CSS", "Framer Motion", "Blazor", "Flutter", "Android (Java, Kotlin, Jetpack Compose)"]
     },
     {
       id: "backend",
       label: { vi: "Backend", en: "Backend" },
-      code: "02",
+      code: "03",
       items: ["ASP.NET Core (.NET 8/9/10, C#)", "PHP / Laravel", "Node.js / Express", "Python (Flask)", "Java Web (JSP/Servlet/Hibernate)"]
     },
     {
       id: "database-cloud",
       label: { vi: "Database & Cloud", en: "Database & Cloud" },
-      code: "03",
+      code: "04",
       items: ["PostgreSQL (Supabase)", "MySQL", "SQL Server", "SQLite", "Redis (Upstash)", "Cloudflare (Workers/D1/KV)", "Render", "Railway", "AWS"]
     },
     {
       id: "ai-linux-embedded",
       label: { vi: "AI Workflow, Linux & Embedded", en: "AI Workflow, Linux & Embedded" },
-      code: "04",
-      items: ["AI Agents / MCP / Local LLMs", "LightGBM / On-Device ML", "Linux (Arch, Debian, Kali)", "Docker", "Tailscale", "AdGuard Home", "ESP32", "Arduino"]
+      code: "05",
+      items: [
+        "AI Agents / MCP / Local LLMs",
+        "LightGBM / On-Device ML",
+        "Linux (Arch, Debian, Kali)",
+        "Docker",
+        "Tailscale",
+        "AdGuard Home",
+        "ESP32 & Arduino (C++)",
+        "MPU6050",
+        "QMC5883L (GY-271)",
+        "OLED (Adafruit_GFX / SSD1306)"
+      ]
     }
   ]
 };

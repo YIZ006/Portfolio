@@ -829,6 +829,12 @@ html[data-theme="light"] .glow {
   gap: 18px;
 }
 
+@media (min-width: 821px) {
+  .skills-grid .skill-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 .skill-card {
   padding: 22px;
   display: flex;
