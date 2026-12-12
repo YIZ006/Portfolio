@@ -19,7 +19,7 @@ window.PORTFOLIO_DATA = {
       en: "Full-Stack & Mobile Developer | Automation Engineering Student @ HUST | AI Tooling & Self-Hosted Systems Builder"
     },
     availability: {
-      vi: "Sẵn sàng cho cơ hội Thực tập / Kiến tập (SWE, Full-Stack, Mobile, AI Application)",
+      vi: "Sẵn sàng cho cơ hội Thực tập / Kiến tập (Software Engineering, Full-Stack, Mobile, AI Application)",
       en: "Open to Internship / Trainee roles (Software Engineering, Full-Stack, Mobile, AI Application)"
     },
     heroTitle: {
@@ -29,8 +29,8 @@ window.PORTFOLIO_DATA = {
       underline: { vi: "phần cứng", en: "hardware" }
     },
     summary: {
-      vi: "Sinh viên năm 3 ngành Tự động hóa tại Đại học Bách khoa Hà Nội (HUST). Tập trung xây dựng sản phẩm Full-Stack hiệu năng cao, ứng dụng di động, hệ thống AI chống gian lận và hạ tầng tự vận hành (self-hosted) trên Linux.",
-      en: "Junior Automation Engineering student at Hanoi University of Science and Technology (HUST). Focused on shipping performant full-stack web apps, cross-platform mobile apps, anti-fraud AI pipelines, and self-hosted Linux systems."
+      vi: "Sinh viên năm 3 ngành Tự động hóa tại Đại học Bách khoa Hà Nội (HUST). Tập trung xây dựng sản phẩm Full-Stack hiệu năng cao, ứng dụng di động, hệ thống AI chống gian lận, công cụ mã hóa vật lý và hạ tầng self-hosted trên Linux.",
+      en: "Junior Automation Engineering student at Hanoi University of Science and Technology (HUST). Focused on shipping performant full-stack web apps, cross-platform mobile apps, anti-fraud AI pipelines, air-gapped security tools, and self-hosted Linux systems."
     },
     philosophy: {
       vi: "Kết hợp tư duy điều khiển hệ thống của kỹ sư Tự động hóa với tốc độ thực thi của Full-Stack & Mobile Developer — ưu tiên kiến trúc rõ ràng, độ trễ thấp, khả năng vận hành bền bỉ và giải quyết bài toán thực tế.",
@@ -77,12 +77,11 @@ window.PORTFOLIO_DATA = {
 
   marqueeItems: [
     { projectId: "ieltshsk", tag: "FEATURED", title: "IeltsHSK (ieltshsk.me)", desc: { vi: "ASP.NET Core + PostgreSQL + Upstash Redis + PWA Offline", en: "ASP.NET Core + PostgreSQL + Upstash Redis + Offline PWA" } },
-    { projectId: "dual-flow-qr-antifraud", tag: "AI & SECURITY", title: "Dual-Flow QR Anti-Fraud", desc: { vi: "MoMo Tech Contest 2026 — Team Leader BKHAUI", en: "MoMo Tech Contest 2026 — BKHAUI Team Leader" } },
-    { projectId: "vietlance", tag: "FULL-STACK", title: "Vietlance Platform", desc: { vi: "Laravel + MySQL + Gemini API + CV Scoring", en: "Laravel + MySQL + Gemini API + CV Scoring" } },
-    { projectId: "iconnative", tag: "MOBILE", title: "IConNative", desc: { vi: "Flutter & Dart đa nền tảng + Wireless ADB", en: "Cross-platform Flutter & Dart + Wireless ADB" } },
-    { projectId: "valorant-db", tag: "WEB APP", title: "Valorant Database", desc: { vi: "Node.js + Express + MySQL trên Railway", en: "Node.js + Express + MySQL deployed on Railway" } },
-    { projectId: "debian-homelab", tag: "SYSTEMS", title: "Debian Home Server", desc: { vi: "Docker + AdGuard Home Local DNS + Tailscale Mesh", en: "Docker + AdGuard Home Local DNS + Tailscale Mesh" } },
-    { projectId: "embedded-esp32-arduino", tag: "EMBEDDED", title: "ESP32 / Arduino Lab", desc: { vi: "C/C++ Firmware + SSD1306 OLED + Hologram Rig", en: "C/C++ Firmware + SSD1306 OLED + Hologram Rig" } }
+    { projectId: "shieldlink-keri-ai", tag: "AI EXTENSION", title: "ShieldLink · Keri AI", desc: { vi: "MV3 Extension + @keri/ml LightGBM + Cloudflare Workers + Android", en: "MV3 Extension + @keri/ml LightGBM + Cloudflare Workers + Android" } },
+    { projectId: "paper-void", tag: "SECURITY VAULT", title: "PAPER-VOID (57mm Vault)", desc: { vi: "AES-256-GCM + Reed-Solomon PV-RIBBON + Android BLE Bridge", en: "AES-256-GCM + Reed-Solomon PV-RIBBON + Android BLE Bridge" } },
+    { projectId: "phonebox-dev", tag: "SYSTEMS & MOBILE", title: "PhoneBox Dev Edition", desc: { vi: ".NET 10 + Kotlin + UDP :8767 Touchpad + 2-Way Audio", en: ".NET 10 + Kotlin + UDP :8767 Touchpad + 2-Way Audio" } },
+    { projectId: "iconnative", tag: "MOBILE & AI", title: "IConNative (Orbit v1.5.2)", desc: { vi: "Flutter + On-Device ML + iOS WidgetKit / Android RemoteViews", en: "Flutter + On-Device ML + iOS WidgetKit / Android RemoteViews" } },
+    { projectId: "dinh-vi-yimei", tag: "IOT TELEMETRY", title: "Yimei Tracking Ecosystem", desc: { vi: "Android Java (OSMDroid/BLE) + Flask REST + ESP32 Beacon", en: "Android Java (OSMDroid/BLE) + Flask REST + ESP32 Beacon" } }
   ],
 
   architectureNodes: {
@@ -100,8 +99,8 @@ window.PORTFOLIO_DATA = {
         id: "ai",
         label: { vi: "AI & Anti-Fraud", en: "AI & Anti-Fraud" },
         summary: {
-          vi: "Kiến trúc luồng kép (Dual-Flow): kiểm tra nhanh đặc trưng URL/QR ngay tại biên kết hợp phân tích sâu với AI / Gemini API & Agent tooling.",
-          en: "Dual-flow intelligence: fast edge payload/URL heuristics paired with deep AI model / Gemini API analysis and agent workflows."
+          vi: "Kiến trúc luồng kép (Dual-Flow): chạy suy luận LightGBM Pure-TS 0 ms tại client/extension kết hợp Cloudflare Workers AI, RDAP/OSINT và xác thực đa tín hiệu.",
+          en: "Dual-flow intelligence: 0 ms Pure-TS LightGBM inference on client/extension paired with Cloudflare Workers AI, RDAP/OSINT, and multi-signal corroboration."
         },
         activeNodes: [0, 1, 4, 5]
       },
@@ -109,19 +108,19 @@ window.PORTFOLIO_DATA = {
         id: "systems",
         label: { vi: "Systems & Hardware", en: "Systems & Hardware" },
         summary: {
-          vi: "Tự vận hành & nhúng: Debian Linux home server chạy Docker + AdGuard Home DNS, kết nối an toàn qua Tailscale Mesh đến thiết bị di động & vi điều khiển ESP32.",
-          en: "Self-hosted & embedded stack: Debian Linux home server running Docker + AdGuard Home DNS, linked securely via Tailscale Mesh to mobile and ESP32 nodes."
+          vi: "Tự vận hành & phần cứng: Debian home server (Docker + AdGuard Home + Tailscale), cầu nối PC ↔ Android qua ADB/UDP/BLE và vi điều khiển ESP32.",
+          en: "Self-hosted & hardware stack: Debian home server (Docker + AdGuard Home + Tailscale), PC ↔ Android bridges via ADB/UDP/BLE, and ESP32 nodes."
         },
         activeNodes: [2, 3, 4, 5]
       }
     ],
     nodes: [
-      { code: "01", title: "Client & PWA", sub: "React · Blazor · Flutter · Offline Cache" },
-      { code: "02", title: "Edge & Security", sub: "Cloudflare · reCAPTCHA · Dual-Flow Filter" },
-      { code: "03", title: "Backend Core", sub: "ASP.NET Core · Laravel · Express" },
-      { code: "04", title: "Data & Cache", sub: "PostgreSQL · MySQL · Upstash Redis" },
-      { code: "05", title: "AI & Tooling", sub: "Gemini API · MCP · Local LLMs" },
-      { code: "06", title: "Infra & Embedded", sub: "Debian · Docker · Tailscale · ESP32" }
+      { code: "01", title: "Client & Extension", sub: "MV3 Extension · Flutter · React · Blazor" },
+      { code: "02", title: "Edge & Security", sub: "Cloudflare Workers · AES-256-GCM · Dual-Flow" },
+      { code: "03", title: "Backend Core", sub: "ASP.NET Core (.NET 10) · Laravel · Flask · Express" },
+      { code: "04", title: "Data & Cache", sub: "PostgreSQL · D1 · MySQL · Upstash Redis" },
+      { code: "05", title: "AI & ML Inference", sub: "@keri/ml LightGBM · On-Device ML · Gemini API" },
+      { code: "06", title: "Infra & Embedded", sub: "Debian · Docker · Tailscale · BLE · ESP32" }
     ]
   },
 
@@ -162,34 +161,144 @@ window.PORTFOLIO_DATA = {
       techStack: [".NET (ASP.NET Core)", "PostgreSQL (Supabase)", "Redis (Upstash)", "Cloudflare", "PWA"]
     },
     {
-      id: "dual-flow-qr-antifraud",
+      id: "shieldlink-keri-ai",
       featured: true,
-      title: "Dual-Flow QR Phishing & Anti-Fraud AI System",
+      title: "ShieldLink · Keri AI (Extension & Anti-Fraud Ecosystem)",
       subtitle: { vi: "MoMo Tech Contest 2026", en: "MoMo Tech Contest 2026" },
-      categories: ["AI & Data"],
+      categories: ["AI & Data", "Full-Stack", "Mobile"],
       period: { vi: "11/2026 – 12/2026", en: "11/2026 – 12/2026" },
       role: { vi: "Team Leader — Đội BKHAUI", en: "Team Leader — Team BKHAUI" },
-      liveUrl: null,
+      liveUrl: "https://shield-link.me",
       repoUrl: "https://github.com/YIZ006", // TODO: update exact repo URL
       shortDesc: {
-        vi: "Giải pháp phát hiện mã QR lừa đảo (QR Phishing) và chống gian lận thanh toán ứng dụng AI theo kiến trúc luồng kép (Dual-Flow) xây dựng cho MoMo Tech Contest 2026.",
-        en: "AI-powered QR phishing detection and payment anti-fraud solution built on a Dual-Flow architecture for MoMo Tech Contest 2026."
+        vi: "Hệ sinh thái trợ lý AI phòng chống lừa đảo trực tuyến & quét mã QR giả mạo (Extension MV3 + Mobile App + Dual Cloudflare Workers), dự thi MoMo Tech Contest 2026.",
+        en: "Anti-phishing & QR fraud detection AI ecosystem (MV3 Browser Extension + Android App + Dual Cloudflare Workers), built for MoMo Tech Contest 2026."
       },
       highlights: {
         vi: [
-          "Thiết kế cơ chế phân tích luồng kép kết hợp kiểm tra nhanh đặc trưng payload/URL với phân tích chuyên sâu bằng mô hình AI để giảm độ trễ cảnh báo.",
-          "Điều phối kiến trúc kỹ thuật và phân chia công việc trong đội thi BKHAUI."
+          "Xây dựng lõi @keri/ml Pure-TypeScript (LightGBM cho URL/SMS, bộ phân tích VietQR EMVCo & CRC-16, nhận diện IDN Homograph / giả mạo thương hiệu) chạy đồng nhất 0 ms trên cả Extension, Android và Cloudflare Workers.",
+          "Phát triển Browser Extension MV3 (WXT + TypeScript) cho Chrome/Edge: Domain X-Ray, Form Guard chống rò OTP, Hover Shield, Side Panel chat Keri AI và xuất miền Gmail qua QR tự hủy 5 phút.",
+          "Triển khai 2 backend Cloudflare Workers (Hono + D1 + KV + Workers AI + Cron) đồng bộ nguồn OSINT (Tín Nhiệm Mạng, PhishTank, OpenPhish, Tranco, OSV/KEV) và ứng dụng Android React Native + Kotlin Native."
         ],
         en: [
-          "Designed a Dual-Flow analysis pipeline combining rapid payload/URL heuristic checks with deep AI model inspection to minimize alert latency.",
-          "Coordinated technical architecture and task execution across Team BKHAUI."
+          "Built shared @keri/ml Pure-TypeScript core (LightGBM URL/SMS models, VietQR EMVCo CRC-16 parser, IDN Homograph & brand corroboration) running identically across Extension, Android, and Cloudflare Workers.",
+          "Engineered an MV3 Browser Extension (WXT + TypeScript) for Chrome/Edge featuring Domain X-Ray, Form Guard, Link Hover Shield, Keri AI Side Panel, and 5-minute burn-after-read QR sync.",
+          "Deployed dual Cloudflare Workers backends (Hono + D1 + KV + Workers AI + Cron) ingesting OSINT feeds alongside a React Native + Kotlin Android companion app."
         ]
       },
-      techStack: ["AI / Anti-Fraud Architecture", "QR Payload Analysis", "System Design"]
+      techStack: ["WXT / MV3 Extension", "TypeScript", "Cloudflare Workers (D1/KV)", "LightGBM (@keri/ml)", "React Native / Kotlin"]
+    },
+    {
+      id: "paper-void",
+      featured: true,
+      title: "PAPER-VOID — Thermal Paper-Key File Vault",
+      categories: ["Systems & Hardware", "Full-Stack"],
+      period: { vi: "11/2026", en: "11/2026" },
+      role: { vi: "Creator & Systems Engineer", en: "Creator & Systems Engineer" },
+      liveUrl: null,
+      repoUrl: "https://github.com/YIZ006/PAPER-VOID-Thermal-Paper-Key-File-Vault",
+      shortDesc: {
+        vi: "Hệ thống mã hóa file theo kiến trúc Hybrid Paper-Key Vault chuẩn AES-256-GCM, biến máy in nhiệt mini 57mm (TinyPrint X5) thành két khóa vật lý Air-Gapped.",
+        en: "Hybrid Paper-Key File Vault encrypting files with streaming AES-256-GCM and turning a 57mm mini thermal printer (TinyPrint X5) into an air-gapped physical key."
+      },
+      highlights: {
+        vi: [
+          "Mã hóa streaming AES-256-GCM (1 MB/chunk + SHA-256 + tùy chọn 2FA scrypt) ra file .pvvault, còn Master Key 256-bit được đóng gói thành 1 Thẻ Khóa duy nhất dài ~8.4 cm.",
+          "Thiết kế mã quang học PV-RIBBON v1 dùng thuật toán sửa lỗi Reed-Solomon RS(158, 86) (dư thừa 45.6%) + 3 dòng Base32 CRC-16 chịu nhăn, mờ và xoay 180°.",
+          "Phát triển app Android TinyPrint Bridge kết nối PC qua USB ADB / Tailscale (:9100), vừa in trực tiếp qua Bluetooth BLE (MXW01 / Classic) vừa quét camera Live để giải mã."
+        ],
+        en: [
+          "Streaming AES-256-GCM encryption (1 MB chunks + SHA-256 + optional scrypt 2FA) outputting .pvvault containers while packing the 256-bit key onto a single ~8.4 cm paper strip.",
+          "Engineered PV-RIBBON v1 optical encoding with Reed-Solomon RS(158, 86) error correction (45.6% redundancy) plus fallback Base32 + CRC-16 recovery lines.",
+          "Built TinyPrint Bridge Android companion over USB ADB / Tailscale (:9100) for direct BLE thermal printing (MXW01 / Classic) and live camera key scanning."
+        ]
+      },
+      techStack: ["Python", "AES-256-GCM", "Reed-Solomon", "Android (BLE / Camera)", "USB ADB / Tailscale"]
+    },
+    {
+      id: "phonebox-dev",
+      featured: true,
+      title: "PhoneBox (AI Coding & Dev Edition)",
+      categories: ["Systems & Hardware", "Mobile", "Full-Stack"],
+      period: { vi: "11/2026", en: "11/2026" },
+      role: { vi: "Developer (Extended Fork)", en: "Developer (Extended Fork)" },
+      liveUrl: "https://github.com/YIZ006/PhoneBox-for-dev/releases/latest",
+      repoUrl: "https://github.com/YIZ006/PhoneBox-for-dev",
+      shortDesc: {
+        vi: "Biến điện thoại Android thành bảng điều khiển, touchpad độ trễ thấp, micro 2 chiều và màn hình theo dõi quota/phiên AI coding (Antigravity, Codex, Claude Code) cho PC.",
+        en: "Turns an Android phone into a low-latency PC desk panel, UDP touchpad, 2-way audio bridge, and live AI coding monitor (Antigravity, Codex, Claude Code)."
+      },
+      highlights: {
+        vi: [
+          "Xây dựng kênh Touchpad kết hợp WebSocket TCP_NODELAY và Raw UDP :8767 (tự nâng quyền Admin UIPI bypass trên Windows) cho tốc độ điều khiển mượt 60–120 FPS.",
+          "Tích hợp âm thanh 2 chiều (PhoneMic 48 kHz qua VB-Cable & WASAPI Loopback PhoneSpeaker 24 kHz) cùng Floating Overlay Pill chạy nền ngoài ứng dụng.",
+          "Mở rộng trên nền tảng ersinkoc/phonebox (.NET 10 Agent + Android Kotlin App) với 127 widgets, chuyển đổi đa máy tính qua LAN/Tailscale và cầu nối AI Agents."
+        ],
+        en: [
+          "Implemented hybrid WebSocket TCP_NODELAY + Raw UDP :8767 touchpad streaming (with Windows Auto-Elevate UIPI bypass) for responsive 60–120 FPS cursor control.",
+          "Added 2-way audio streaming (48 kHz PhoneMic to VB-Cable & 24 kHz WASAPI loopback PhoneSpeaker) and a persistent Android Floating Overlay Pill.",
+          "Extended ersinkoc/phonebox (.NET 10 Agent + Kotlin Android App) with multi-PC switching over LAN/Tailscale and live AI coding session bridges."
+        ]
+      },
+      techStack: [".NET 10 (C#)", "Android (Kotlin)", "WebSocket & Raw UDP", "WASAPI / VB-Cable", "Tailscale"]
+    },
+    {
+      id: "iconnative",
+      featured: false,
+      title: "IConNative (ICNative — Orbit v1.5.2)",
+      categories: ["Mobile", "AI & Data"],
+      period: { vi: "09/2026 – 11/2026", en: "09/2026 – 11/2026" },
+      role: { vi: "Mobile Developer", en: "Mobile Developer" },
+      liveUrl: null,
+      repoUrl: "https://github.com/YIZ006/ICNative",
+      shortDesc: {
+        vi: "Ứng dụng chia sẻ ảnh Home Screen Widget thời gian thực (tương tự Locket), tích hợp AI thị giác On-Device tự động nhận diện mép vật thể và neo sticker/meme (<500ms).",
+        en: "Real-time Home Screen Widget photo-sharing app integrating On-Device Vision AI to detect object edges and anchor interactive meme stickers (<500ms)."
+      },
+      highlights: {
+        vi: [
+          "Xử lý nhận diện vật thể & neo sticker hoàn toàn On-Device (0 VNĐ Cloud AI), kèm tương tác kéo, xoay, phóng to thu nhỏ theo ngữ cảnh ảnh.",
+          "Tối ưu bộ nén WebP <= 150 KB để vận hành bền vững trên Firebase Spark Tier miễn phí.",
+          "Tích hợp Home Screen Widget đa nền tảng (Android RemoteViews & iOS WidgetKit qua App Groups) và quy trình debug trên máy thật qua Wireless ADB."
+        ],
+        en: [
+          "100% On-Device object edge detection and contextual meme snapping (<500ms, zero Cloud AI cost) with interactive drag/rotate/scale controls.",
+          "Built a WebP compression pipeline keeping payloads <= 150 KB to stay within Firebase Spark free-tier limits.",
+          "Implemented cross-platform Home Widgets (Android RemoteViews & iOS WidgetKit via App Groups) with real-device Wireless ADB testing."
+        ]
+      },
+      techStack: ["Flutter", "Dart", "Firebase", "On-Device ML Kit", "Android RemoteViews / WidgetKit"]
+    },
+    {
+      id: "dinh-vi-yimei",
+      featured: false,
+      title: "Yimei Tracking Ecosystem (Định vị Yimei)",
+      categories: ["Mobile", "Full-Stack", "Systems & Hardware"],
+      period: { vi: "2026", en: "2026" },
+      role: { vi: "Full-Stack, Mobile & Embedded Developer", en: "Full-Stack, Mobile & Embedded Developer" },
+      liveUrl: null,
+      repoUrl: "https://github.com/YIZ006/Dinh_vi_yimei",
+      shortDesc: {
+        vi: "Hệ sinh thái giám sát & định vị thiết bị 3 tầng kết hợp ứng dụng Android (OSMDroid + BLE), máy chủ điều khiển Flask/SQLite và beacon phần cứng ESP32.",
+        en: "3-tier device telemetry and location tracking ecosystem combining an Android client (OSMDroid + BLE), Python/Flask REST backend, and ESP32 hardware beacon."
+      },
+      highlights: {
+        vi: [
+          "Phát triển Android Client bằng Java sử dụng Foreground Service, FusedLocationProvider, OkHttp và bản đồ OSMDroid (lọc nhiễu GPS <5m chống tràn bộ nhớ).",
+          "Xây dựng Backend REST API bằng Python/Flask + SQLite lưu trữ telemetry, lịch sử di chuyển và hiển thị trên web dashboard.",
+          "Lập trình node phần cứng ESP32 (C++) vừa hiển thị animation kiểu Dasai Mochi trên màn hình TFT vừa phát quảng bá BLE (YIMEI_RADAR_X) để điện thoại quét gần."
+        ],
+        en: [
+          "Built the Java Android Client with Foreground Services, FusedLocationProvider, OkHttp telemetry, and OSMDroid maps (filtering <5m GPS drift).",
+          "Implemented a Python/Flask + SQLite REST backend and web dashboard for device telemetry and route history.",
+          "Programmed an ESP32 hardware beacon (C++) driving animated TFT frames and broadcasting BLE radar signals (YIMEI_RADAR_X)."
+        ]
+      },
+      techStack: ["Android (Java)", "OSMDroid & BLE", "Python (Flask)", "SQLite", "ESP32 (C++)"]
     },
     {
       id: "vietlance",
-      featured: true,
+      featured: false,
       title: "Vietlance — IT Recruitment & Freelance Platform",
       categories: ["Full-Stack"],
       period: { vi: "12/2025 – 01/2026", en: "12/2025 – 01/2026" },
@@ -213,31 +322,6 @@ window.PORTFOLIO_DATA = {
         ]
       },
       techStack: ["PHP", "Laravel", "MySQL", "Gemini API", "Google reCAPTCHA"]
-    },
-    {
-      id: "iconnative",
-      featured: false,
-      title: "IConNative",
-      categories: ["Mobile"],
-      period: { vi: "09/2026", en: "09/2026" },
-      role: { vi: "Mobile Developer", en: "Mobile Developer" },
-      liveUrl: null,
-      repoUrl: "https://github.com/YIZ006", // TODO: update exact repo URL
-      shortDesc: {
-        vi: "Ứng dụng di động đa nền tảng phát triển bằng Flutter, tập trung vào trải nghiệm giao diện mượt và quy trình kiểm thử trực tiếp trên thiết bị thật (Wireless ADB).",
-        en: "Cross-platform mobile application built with Flutter, focused on smooth UI responsiveness and real-device Wireless ADB testing workflows."
-      },
-      highlights: {
-        vi: [
-          "Phát triển giao diện và luồng tương tác mượt mà bằng Flutter / Dart.",
-          "Thiết lập quy trình build và kiểm thử trực tiếp trên thiết bị Android thật thông qua Wireless ADB."
-        ],
-        en: [
-          "Built smooth cross-platform UI and interaction flows using Flutter and Dart.",
-          "Streamlined real-device debugging and verification over Wireless ADB."
-        ]
-      },
-      techStack: ["Flutter", "Dart", "Android"]
     },
     {
       id: "valorant-db",
@@ -339,8 +423,8 @@ window.PORTFOLIO_DATA = {
       },
       badge: { vi: "Leadership", en: "Leadership" },
       description: {
-        vi: "Dẫn dắt đội thiết kế hệ thống AI chống lừa đảo mã QR theo kiến trúc luồng kép (Dual-Flow).",
-        en: "Led the team in architecting a Dual-Flow AI anti-fraud system for QR phishing detection."
+        vi: "Dẫn dắt đội thiết kế hệ thống AI chống lừa đảo mã QR ShieldLink · Keri AI theo kiến trúc luồng kép (Dual-Flow).",
+        en: "Led the team in architecting ShieldLink · Keri AI, a Dual-Flow AI anti-fraud system for QR phishing detection."
       }
     },
     {
@@ -362,25 +446,25 @@ window.PORTFOLIO_DATA = {
       id: "frontend-mobile",
       label: { vi: "Frontend & Mobile", en: "Frontend & Mobile" },
       code: "01",
-      items: ["React", "Tailwind CSS", "Framer Motion", "Blazor", "Flutter", "Android (Java, Jetpack Compose)"]
+      items: ["React", "Tailwind CSS", "Framer Motion", "Blazor", "Flutter", "Android (Java, Kotlin, Jetpack Compose)"]
     },
     {
       id: "backend",
       label: { vi: "Backend", en: "Backend" },
       code: "02",
-      items: ["ASP.NET Core (.NET 8/9/10, C#)", "PHP / Laravel", "Node.js / Express", "Java Web (JSP/Servlet/Hibernate)"]
+      items: ["ASP.NET Core (.NET 8/9/10, C#)", "PHP / Laravel", "Node.js / Express", "Python (Flask)", "Java Web (JSP/Servlet/Hibernate)"]
     },
     {
       id: "database-cloud",
       label: { vi: "Database & Cloud", en: "Database & Cloud" },
       code: "03",
-      items: ["PostgreSQL (Supabase)", "MySQL", "SQL Server", "SQLite", "Redis (Upstash)", "Cloudflare (Workers/KV)", "Render", "Railway", "AWS"]
+      items: ["PostgreSQL (Supabase)", "MySQL", "SQL Server", "SQLite", "Redis (Upstash)", "Cloudflare (Workers/D1/KV)", "Render", "Railway", "AWS"]
     },
     {
       id: "ai-linux-embedded",
       label: { vi: "AI Workflow, Linux & Embedded", en: "AI Workflow, Linux & Embedded" },
       code: "04",
-      items: ["AI Agents / MCP / Local LLMs", "Linux (Arch, Debian, Kali)", "Docker", "Tailscale", "AdGuard Home", "ESP32", "Arduino"]
+      items: ["AI Agents / MCP / Local LLMs", "LightGBM / On-Device ML", "Linux (Arch, Debian, Kali)", "Docker", "Tailscale", "AdGuard Home", "ESP32", "Arduino"]
     }
   ]
 };

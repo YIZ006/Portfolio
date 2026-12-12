@@ -696,12 +696,15 @@
         return;
       }
       const canPush = Boolean(body.permissions?.push);
-      showGhStatus(
-        canPush
-          ? `Kết nối thành công tới ${body.full_name} (quyền push: OK).`
-          : `Đã đọc được ${body.full_name}, nhưng Token chưa có quyền ghi (Contents: Read & Write).`,
-        !canPush
-      );
+      const acceptedPerms = res.headers.get("x-accepted-github-permissions") || "";
+      if (!canPush) {
+        showGhStatus(
+          `Token kết nối được tới ${body.full_name} nhưng CHƯA có quyền ghi (${acceptedPerms || "push=false"}). Hãy vào GitHub chỉnh Fine-grained PAT: Repository access chọn "${cfg.repo}" và Repository permissions -> Contents chọn "Read and write".`,
+          true
+        );
+        return;
+      }
+      showGhStatus(`Kết nối thành công tới ${body.full_name} (quyền push: OK).`);
     } catch (err) {
       showGhStatus("Lỗi mạng: " + err.message, true);
     }
@@ -755,6 +758,11 @@
 
       const putBody = await putRes.json();
       if (!putRes.ok) {
+        if (putRes.status === 403 && String(putBody.message || "").includes("Resource not accessible")) {
+          throw new Error(
+            `HTTP 403: Token chưa được cấp quyền ghi vào repo ${cfg.repo}. Khi tạo Fine-grained PAT trên GitHub, kiểm tra 2 mục: (1) Repository access phải chọn đúng "${cfg.repo}" (hoặc All repositories), (2) Repository permissions -> Contents phải để "Read and write".`
+          );
+        }
         throw new Error(`HTTP ${putRes.status}: ${putBody.message || "Không thể tạo commit"}`);
       }
 
