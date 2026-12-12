@@ -100,6 +100,14 @@
   </button>
 
   <div class="page-shell">
+    <div id="draft-banner" class="draft-banner hidden" role="status">
+      <span class="mono" data-i18n="draft.notice">Đang xem bản nháp cục bộ (chưa xuất bản lên GitHub)</span>
+      <div class="draft-banner-actions">
+        <a href="./edit/" class="btn btn-sm btn-outline" data-i18n="draft.backToEdit">Quay lại /edit</a>
+        <button type="button" id="exit-draft-btn" class="btn btn-sm btn-light" data-i18n="draft.exit">Thoát xem trước</button>
+      </div>
+    </div>
+
     <div class="soc-grid-bg" aria-hidden="true"></div>
     <div class="glow glow-top-left" aria-hidden="true"></div>
     <div class="glow glow-hero-center" aria-hidden="true"></div>
@@ -125,6 +133,7 @@
         </nav>
 
         <div class="nav-actions">
+          <a href="./edit/" class="chip-btn mono edit-nav-btn" title="Chỉnh sửa CV &amp; Dự án (/edit)" data-i18n="nav.edit">✎ Sửa CV</a>
           <button type="button" id="lang-toggle" class="chip-btn mono" aria-label="Switch language">VI / EN</button>
           <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Dark / Light mode">
             <svg id="theme-icon-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -135,7 +144,7 @@
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
             </svg>
           </button>
-          <a href="https://github.com/YIZ006" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-light magnetic-btn">
+          <a id="nav-github-link" href="https://github.com/YIZ006" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-light magnetic-btn">
             <span>GitHub</span>
             <span aria-hidden="true">↗</span>
           </a>
@@ -225,13 +234,16 @@
       <section id="du-an" class="section container">
         <div class="section-head">
           <div>
-            <span class="section-kicker mono" data-i18n="projects.kicker">SELECTED WORK (07)</span>
+            <span id="projects-kicker" class="section-kicker mono" data-i18n="projects.kicker">SELECTED WORK (07)</span>
             <h2 class="section-title" data-i18n="projects.title">Dự án Nổi bật &amp; Hệ thống đã xây dựng</h2>
             <p class="section-sub" data-i18n="projects.subtitle">
               Lọc theo lĩnh vực hoặc mở từng thẻ để xem kiến trúc, vai trò và các điểm nhấn kỹ thuật.
             </p>
           </div>
-          <div id="project-filters" class="filter-bar" role="tablist" aria-label="Filter projects by category"></div>
+          <div class="section-head-actions">
+            <div id="project-filters" class="filter-bar" role="tablist" aria-label="Filter projects by category"></div>
+            <a href="./edit/#projects" class="btn btn-sm btn-outline mono" data-i18n="projects.manageBtn">✎ Sửa dự án</a>
+          </div>
         </div>
 
         <div id="projects-grid" class="projects-grid"></div>
@@ -302,12 +314,13 @@
     <footer class="footer">
       <div class="container footer-inner">
         <div class="mono footer-copy">
-          © <span id="footer-year"></span> Phạm Minh Chiến · <a href="https://pmchien.cv" class="footer-link">pmchien.cv</a>
+          © <span id="footer-year"></span> <span id="footer-owner-name">Phạm Minh Chiến</span> · <a id="footer-site-link" href="https://pmchien.cv" class="footer-link">pmchien.cv</a>
         </div>
         <div class="footer-links mono">
-          <a href="https://github.com/YIZ006" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://vn.linkedin.com/in/chi%E1%BA%BFn-ph%E1%BA%A1m-5808a13a5" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="mailto:phamc13579@gmail.com">Email</a>
+          <a id="footer-github-link" href="https://github.com/YIZ006" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a id="footer-linkedin-link" href="https://vn.linkedin.com/in/chi%E1%BA%BFn-ph%E1%BA%A1m-5808a13a5" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a id="footer-email-link" href="mailto:phamc13579@gmail.com">Email</a>
+          <a href="./edit/">/edit</a>
         </div>
       </div>
     </footer>
@@ -340,6 +353,9 @@
         </a>
         <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-md btn-outline">
           <span data-i18n="modal.viewRepo">Xem GitHub</span> ↗
+        </a>
+        <a id="modal-edit-link" href="./edit/" class="btn btn-md btn-ghost">
+          <span data-i18n="modal.editProject">Chỉnh sửa dự án</span> ✎
         </a>
       </div>
     </div>

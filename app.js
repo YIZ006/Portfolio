@@ -1,8 +1,28 @@
 (function () {
   "use strict";
 
-  const data = window.PORTFOLIO_DATA;
-  if (!data) return;
+  const baseData = window.PORTFOLIO_DATA;
+  if (!baseData) return;
+
+  const DRAFT_KEY = "pmc-portfolio-draft";
+  const urlParams = new URLSearchParams(window.location.search);
+  let isDraftMode = false;
+  let data = baseData;
+
+  if (urlParams.get("preview") === "draft") {
+    try {
+      const rawDraft = localStorage.getItem(DRAFT_KEY);
+      if (rawDraft) {
+        const parsed = JSON.parse(rawDraft);
+        if (parsed && parsed.profile && Array.isArray(parsed.projects)) {
+          data = parsed;
+          isDraftMode = true;
+        }
+      }
+    } catch {
+      data = baseData;
+    }
+  }
 
   const uiStrings = {
     vi: {
@@ -12,6 +32,10 @@
       "nav.experience": "Kinh nghiệm",
       "nav.skills": "Kỹ năng",
       "nav.contact": "Liên hệ",
+      "nav.edit": "✎ Sửa CV",
+      "draft.notice": "Đang xem bản nháp cục bộ (chưa xuất bản lên GitHub)",
+      "draft.backToEdit": "Quay lại /edit",
+      "draft.exit": "Thoát xem trước",
       "hero.ctaProjects": "Khám phá Dự án ↓",
       "hero.ctaContact": "Liên hệ trực tiếp",
       "bento.eduLabel": "HỌC VẤN",
@@ -19,9 +43,10 @@
       "bento.focusLabel": "TRỌNG TÂM KỸ THUẬT",
       "marquee.label": "SYSTEMS & PROJECTS SNAPSHOT",
       "philosophy.kicker": "ENGINEERING APPROACH",
-      "projects.kicker": "SELECTED WORK (07)",
+      "projects.kicker": "SELECTED WORK",
       "projects.title": "Dự án Nổi bật & Hệ thống đã xây dựng",
       "projects.subtitle": "Lọc theo lĩnh vực hoặc mở từng thẻ để xem kiến trúc, vai trò và các điểm nhấn kỹ thuật.",
+      "projects.manageBtn": "✎ Sửa dự án",
       "arch.kicker": "INTERACTIVE PIPELINE",
       "arch.title": "Luồng Kiến trúc & Hạ tầng Vận hành",
       "exp.kicker": "EXPERIENCE & ACTIVITIES",
@@ -35,8 +60,10 @@
       "modal.stack": "TECH STACK",
       "modal.visitLive": "Mở Live Site",
       "modal.viewRepo": "Xem GitHub",
+      "modal.editProject": "Chỉnh sửa dự án",
       "card.featured": "Nổi bật",
       "card.details": "Chi tiết",
+      "card.editTitle": "Chỉnh sửa dự án này",
       "card.live": "Live",
       "card.repo": "Repo",
       "contact.copy": "Sao chép",
@@ -49,6 +76,10 @@
       "nav.experience": "Experience",
       "nav.skills": "Skills",
       "nav.contact": "Contact",
+      "nav.edit": "✎ Edit CV",
+      "draft.notice": "Viewing local draft preview (not yet published to GitHub)",
+      "draft.backToEdit": "Back to /edit",
+      "draft.exit": "Exit preview",
       "hero.ctaProjects": "Explore Projects ↓",
       "hero.ctaContact": "Get in Touch",
       "bento.eduLabel": "EDUCATION",
@@ -56,9 +87,10 @@
       "bento.focusLabel": "TECHNICAL FOCUS",
       "marquee.label": "SYSTEMS & PROJECTS SNAPSHOT",
       "philosophy.kicker": "ENGINEERING APPROACH",
-      "projects.kicker": "SELECTED WORK (07)",
+      "projects.kicker": "SELECTED WORK",
       "projects.title": "Featured Work & Engineered Systems",
       "projects.subtitle": "Filter by engineering domain or inspect each project card for architecture, role, and key highlights.",
+      "projects.manageBtn": "✎ Edit Projects",
       "arch.kicker": "INTERACTIVE PIPELINE",
       "arch.title": "Systems Architecture & Delivery Flow",
       "exp.kicker": "EXPERIENCE & ACTIVITIES",
@@ -72,8 +104,10 @@
       "modal.stack": "TECH STACK",
       "modal.visitLive": "Visit Live Site",
       "modal.viewRepo": "View GitHub",
+      "modal.editProject": "Edit Project",
       "card.featured": "Featured",
       "card.details": "Details",
+      "card.editTitle": "Edit this project",
       "card.live": "Live",
       "card.repo": "Repo",
       "contact.copy": "Copy",
@@ -167,6 +201,30 @@
     if (eduLoc) eduLoc.textContent = t(profile.education.location);
     if (bentoHeadline) bentoHeadline.textContent = t(profile.headline);
     if (philText) philText.textContent = t(profile.philosophy);
+
+    const navGh = document.getElementById("nav-github-link");
+    const heroGh = document.getElementById("hero-github-link");
+    const footerOwner = document.getElementById("footer-owner-name");
+    const footerSite = document.getElementById("footer-site-link");
+    const footerGh = document.getElementById("footer-github-link");
+    const footerLi = document.getElementById("footer-linkedin-link");
+    const footerEmail = document.getElementById("footer-email-link");
+    if (navGh) navGh.href = profile.contact.github;
+    if (heroGh) {
+      heroGh.href = profile.contact.github;
+      const handleEl = heroGh.querySelector("span");
+      if (handleEl) handleEl.textContent = profile.contact.githubHandle || "@YIZ006";
+    }
+    if (footerOwner) footerOwner.textContent = profile.fullName;
+    if (footerSite) footerSite.href = profile.contact.website;
+    if (footerGh) footerGh.href = profile.contact.github;
+    if (footerLi) footerLi.href = profile.contact.linkedin;
+    if (footerEmail) footerEmail.href = `mailto:${profile.contact.email}`;
+
+    const projKicker = document.getElementById("projects-kicker");
+    if (projKicker) {
+      projKicker.textContent = `${ui("projects.kicker")} (${String(data.projects.length).padStart(2, "0")})`;
+    }
 
     if (langList) {
       langList.innerHTML = profile.languages
@@ -274,9 +332,12 @@
                 ${liveLink}
                 <a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" class="text-link mono">${escapeHtml(ui("card.repo"))} ↗</a>
               </div>
-              <button type="button" class="btn btn-sm btn-outline js-open-project" data-id="${escapeHtml(p.id)}">
-                ${escapeHtml(ui("card.details"))} →
-              </button>
+              <div class="project-card-btns">
+                <a href="./edit/#project-${escapeHtml(p.id)}" class="icon-btn-sm" title="${escapeHtml(ui("card.editTitle"))}" aria-label="${escapeHtml(ui("card.editTitle"))}">✎</a>
+                <button type="button" class="btn btn-sm btn-outline js-open-project" data-id="${escapeHtml(p.id)}">
+                  ${escapeHtml(ui("card.details"))} →
+                </button>
+              </div>
             </div>
           </article>`;
       })
@@ -449,6 +510,9 @@
     const repoBtn = document.getElementById("modal-repo-link");
     repoBtn.href = proj.repoUrl;
 
+    const editBtn = document.getElementById("modal-edit-link");
+    if (editBtn) editBtn.href = `./edit/#project-${encodeURIComponent(proj.id)}`;
+
     backdrop.classList.add("open");
     document.body.style.overflow = "hidden";
   }
@@ -505,6 +569,18 @@
 
     const yearEl = document.getElementById("footer-year");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    const draftBanner = document.getElementById("draft-banner");
+    const exitDraftBtn = document.getElementById("exit-draft-btn");
+    if (draftBanner && isDraftMode) {
+      draftBanner.classList.remove("hidden");
+    }
+    if (exitDraftBtn) {
+      exitDraftBtn.addEventListener("click", () => {
+        const cleanUrl = window.location.pathname + window.location.hash;
+        window.location.href = cleanUrl || "./";
+      });
+    }
   }
 
   applyTheme(currentTheme);

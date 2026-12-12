@@ -1087,6 +1087,64 @@ html[data-theme="light"] .glow {
   transform: translate(-50%, 0);
 }
 
+/* Draft Banner & Edit Controls */
+.draft-banner {
+  position: relative;
+  z-index: 60;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, rgba(216, 45, 139, 0.2), rgba(6, 182, 212, 0.2));
+  border-bottom: 1px solid rgba(6, 182, 212, 0.4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.draft-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-nav-btn {
+  border-color: rgba(6, 182, 212, 0.42);
+  color: var(--text-cyan);
+}
+
+.section-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-card-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.icon-btn-sm:hover {
+  border-color: var(--brand-cyan);
+  color: var(--text-cyan);
+}
+
 @media (max-width: 1024px) {
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

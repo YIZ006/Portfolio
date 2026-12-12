@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chỉnh sửa CV &amp; Dự án (/edit) — pmchien.cv</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="edit.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="soc-grid-bg" aria-hidden="true"></div>
+
+    <header class="navbar edit-navbar">
+      <div class="container navbar-inner">
+        <div class="edit-brand-group">
+          <a href="../" class="btn btn-sm btn-outline mono">← Về Portfolio</a>
+          <div class="edit-title-wrap">
+            <span class="brand-badge mono">PMC</span>
+            <div>
+              <div class="edit-nav-title">pmchien.cv<span class="brand-tld mono">/edit</span></div>
+              <div id="draft-status-text" class="edit-nav-sub mono">Đang nạp dữ liệu live</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="edit-top-actions">
+          <button type="button" id="btn-save-preview" class="btn btn-sm btn-outline">👁 Lưu nháp &amp; Xem trước</button>
+          <button type="button" id="btn-download-js" class="btn btn-sm btn-outline mono">⬇ data/portfolio.js</button>
+          <button type="button" id="btn-copy-js" class="btn btn-sm btn-ghost mono">Copy JS</button>
+          <button type="button" id="btn-toggle-publish" class="btn btn-sm btn-light">🚀 Xuất bản GitHub</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container edit-main">
+      <!-- GitHub Direct Publish Panel -->
+      <section id="github-publish-panel" class="glass-card edit-panel hidden" aria-label="Publish to GitHub">
+        <div class="edit-panel-head">
+          <div>
+            <span class="section-kicker mono">GITHUB PAGES DIRECT PUBLISH</span>
+            <h2 class="edit-panel-title">Đẩy thay đổi trực tiếp lên Repository (`data/portfolio.js`)</h2>
+            <p class="edit-panel-note">
+              Vì <code>pmchien.cv</code> là web tĩnh trên GitHub Pages, sửa trên trình duyệt chỉ lưu tạm trong <code>localStorage</code>.
+              Để mọi người cùng thấy bản cập nhật, nhập <strong>GitHub Fine-grained Token</strong> có quyền <code>Contents: Read &amp; Write</code> vào repo <code>YIZ006/Portfolio</code> rồi bấm Xuất bản.
+              Token chỉ giữ trong trình duyệt của bạn, tuyệt đối không được commit lên code.
+            </p>
+          </div>
+          <button type="button" id="btn-close-publish" class="icon-btn" aria-label="Đóng bảng xuất bản">✕</button>
+        </div>
+
+        <div class="form-grid-3">
+          <label class="field">
+            <span class="field-label mono">Repository (owner/repo)</span>
+            <input id="gh-repo" type="text" value="YIZ006/Portfolio" />
+          </label>
+          <label class="field">
+            <span class="field-label mono">Branch</span>
+            <input id="gh-branch" type="text" value="main" />
+          </label>
+          <label class="field">
+            <span class="field-label mono">Target File Path</span>
+            <input id="gh-path" type="text" value="data/portfolio.js" />
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field">
+            <span class="field-label mono">GitHub Personal Access Token (PAT)</span>
+            <input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_... hoặc ghp_..." />
+          </label>
+          <label class="field">
+            <span class="field-label mono">Commit Message</span>
+            <input id="gh-commit-msg" type="text" value="chore(portfolio): update CV and projects via /edit" />
+          </label>
+        </div>
+
+        <div class="publish-foot">
+          <label class="checkbox-inline">
+            <input id="gh-remember-token" type="checkbox" />
+            <span>Ghi nhớ token trong <code>localStorage</code> của trình duyệt này (không khuyến nghị trên máy công cộng)</span>
+          </label>
+
+          <div class="publish-btns">
+            <button type="button" id="btn-gh-verify" class="btn btn-md btn-outline">Kiểm tra Token</button>
+            <button type="button" id="btn-gh-publish" class="btn btn-md btn-light">🚀 Commit &amp; Xuất bản ngay</button>
+          </div>
+        </div>
+        <div id="gh-status-box" class="gh-status mono hidden"></div>
+      </section>
+
+      <!-- Editor Tabs -->
+      <div class="edit-tabs-bar">
+        <div class="filter-bar" role="tablist">
+          <button type="button" class="filter-btn active" data-tab="profile">👤 Hồ sơ &amp; Liên hệ</button>
+          <button type="button" class="filter-btn" data-tab="projects">🗂️ Dự án (<span id="tab-proj-count">0</span>)</button>
+          <button type="button" class="filter-btn" data-tab="exp-skills">🧭 Kinh nghiệm &amp; Kỹ năng</button>
+          <button type="button" class="filter-btn" data-tab="json">{ } JSON &amp; Khôi phục</button>
+        </div>
+        <div class="edit-quick-tools">
+          <button type="button" id="btn-reset-live" class="btn btn-sm btn-ghost mono">↺ Nạp lại bản live</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: PROFILE -->
+      <section id="tab-profile" class="edit-tab-pane">
+        <div class="glass-card edit-card">
+          <h2 class="edit-section-title">1. Thông tin cơ bản &amp; Hero</h2>
+          <div class="form-grid-3">
+            <label class="field">
+              <span class="field-label">Họ và tên</span>
+              <input id="p-fullName" type="text" />
+            </label>
+            <label class="field">
+              <span class="field-label">Tên gọi ngắn</span>
+              <input id="p-shortName" type="text" />
+            </label>
+            <label class="field">
+              <span class="field-label">Viết tắt (Badge)</span>
+              <input id="p-initials" type="text" />
+            </label>
+          </div>
+
+          <div class="form-grid-2">
+            <label class="field">
+              <span class="field-label">Headline (VI)</span>
+              <input id="p-headline-vi" type="text" />
+            </label>
+            <label class="field">
+              <span class="field-label">Headline (EN)</span>
+              <input id="p-headline-en" type="text" />
+            </label>
+          </div>
+
+          <div class="form-grid-2">
+            <label class="field">
+              <span class="field-label">Trạng thái tìm cơ hội (VI)</span>
+              <input id="p-avail-vi" type="text" />
+            </label>
+            <label class="field">
+              <span class="field-label">Availability (EN)</span>
+              <input id="p-avail-en" type="text" />
+            </label>
+          </div>
+
+          <div class="form-grid-2">
+            <label class="field">
+              <span class="field-label">Giới thiệu ngắn Hero (VI)</span>
+              <textarea id="p-summary-vi" rows="3"></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label">Hero Summary (EN)</span>
+              <textarea id="p-summary-en" rows="3"></textarea>
+            </label>
+          </div>
+
+          <div class="form-grid-2">
+            <label class="field">
+              <span class="field-label">Định hướng kỹ thuật (VI)</span>
+              <textarea id="p-phil-vi" rows="3"></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label">Engineering Philosophy (EN)</span>
+              <textarea id="p-phil-en" rows="3"></textarea>
+            </label>
+          </div>
+        </div>
+
+        <div class="glass-card edit-card">
+          <h2 class="edit-section-title">2. Học vấn &amp; Ngôn ngữ</h2>
+          <div class="form-grid-2">
+            <label class="field">
+              <span class="field-label">Trường (VI)</span>
+              <input id="edu-school-vi" type="text" />
+            </label>
+            <label class="field">
+              <span class="field-label">School (EN)</span>
+              <input id="edu-school-en" type="text" />
+            </label>
+          </div>
+          <div class="form-grid-2">
+            <label class="field">
+              <span class="field-label">Chuyên ngành / Năm học (VI)</span>
+              <input id="edu-major-vi" type="text" />
+            </label>
+            <label class="field">
+              <span class="field-label">Major / Year (EN)</span>
+              <input id="edu-major-en" type="text" />
+            </label>
+          </div>
+          <div class="form-grid-3">
+            <label class="field">
+              <span class="field-label">GPA</span>
+              <input id="edu-gpa" type="text" />
+            </label>
+            <label class="field">
+              <span class="field-label">Khu vực (VI)</span>
+              <input id="edu-loc-vi" type="text" />
+            </label>
+            <label class="field">
+              <span class="field-label">Location (EN)</span>
+              <input id="edu-loc-en" type="text" />
+            </label>
+          </div>
+
+          <div class="sublist-head">
+            <h3 class="sublist-title">Ngôn ngữ</h3>
+            <button type="button" id="btn-add-lang" class="btn btn-sm btn-outline">+ Thêm ngôn ngữ</button>
+          </div>
+          <div id="edit-languages-list" class="stack-list"></div>
+        </div>
+
+        <div class="glass-card edit-card">
+          <h2 class="edit-section-title">3. Liên hệ &amp; Liên kết</h2>
+          <div class="form-grid-3">
+            <label class="field">
+              <span class="field-label">Website</span>
+              <input id="c-website" type="url" />
+            </label>
+            <label class="field">
+              <span class="field-label">GitHub URL</span>
+              <input id="c-github" type="url" />
+            </label>
+            <label class="field">
+              <span class="field-label">GitHub Handle</span>
+              <input id="c-github-handle" type="text" />
+            </label>
+          </div>
+          <div class="form-grid-3">
+            <label class="field">
+              <span class="field-label">LinkedIn URL</span>
+              <input id="c-linkedin" type="url" />
+            </label>
+            <label class="field">
+              <span class="field-label">Email</span>
+              <input id="c-email" type="email" />
+            </label>
+            <label class="field">
+              <span class="field-label">Số điện thoại</span>
+              <input id="c-phone" type="text" />
+            </label>
+          </div>
+          <label class="checkbox-inline" style="margin-top: 8px;">
+            <input id="m-showPhone" type="checkbox" />
+            <span>Hiển thị số điện thoại công khai ở mục Liên hệ (<code>meta.showPhone</code>)</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- TAB 2: PROJECTS -->
+      <section id="tab-projects" class="edit-tab-pane hidden">
+        <div class="edit-bar-between">
+          <div>
+            <h2 class="edit-section-title">Danh sách Dự án</h2>
+            <p class="edit-muted">Dự án đánh dấu <strong>Nổi bật (Featured)</strong> sẽ được ưu tiên xếp lên đầu trang Portfolio.</p>
+          </div>
+          <div class="edit-top-actions">
+            <button type="button" id="btn-sync-marquee" class="btn btn-sm btn-outline">↻ Đồng bộ Marquee</button>
+            <button type="button" id="btn-add-project" class="btn btn-md btn-light">+ Thêm dự án mới</button>
+          </div>
+        </div>
+        <div id="edit-projects-list" class="stack-list"></div>
+      </section>
+
+      <!-- TAB 3: EXPERIENCE & SKILLS -->
+      <section id="tab-exp-skills" class="edit-tab-pane hidden">
+        <div class="glass-card edit-card">
+          <div class="sublist-head" style="margin-top: 0;">
+            <h2 class="edit-section-title" style="margin-bottom: 0;">Kinh nghiệm, Cuộc thi &amp; Hoạt động</h2>
+            <button type="button" id="btn-add-exp" class="btn btn-sm btn-outline">+ Thêm hoạt động</button>
+          </div>
+          <div id="edit-exp-list" class="stack-list"></div>
+        </div>
+
+        <div class="glass-card edit-card">
+          <div class="sublist-head" style="margin-top: 0;">
+            <h2 class="edit-section-title" style="margin-bottom: 0;">Bộ kỹ năng (Tech Stack Matrix)</h2>
+            <button type="button" id="btn-add-skill-group" class="btn btn-sm btn-outline">+ Thêm nhóm</button>
+          </div>
+          <div id="edit-skills-list" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: JSON & BACKUP -->
+      <section id="tab-json" class="edit-tab-pane hidden">
+        <div class="glass-card edit-card">
+          <div class="sublist-head" style="margin-top: 0;">
+            <div>
+              <h2 class="edit-section-title" style="margin-bottom: 4px;">Dữ liệu JSON thô (PORTFOLIO_DATA)</h2>
+              <p class="edit-muted">Hữu ích khi muốn sao lưu toàn bộ cấu hình hoặc dán nhanh từ bản backup.</p>
+            </div>
+            <div class="edit-top-actions">
+              <button type="button" id="btn-apply-json" class="btn btn-sm btn-light">Áp dụng JSON</button>
+              <button type="button" id="btn-clear-draft" class="btn btn-sm btn-outline">🗑 Xóa nháp cục bộ</button>
+            </div>
+          </div>
+          <textarea id="raw-json-editor" class="mono json-textarea" rows="20" spellcheck="false"></textarea>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <script src="../data/portfolio.js"></script>
+  <script src="edit.js"></script>
+</body>
+</html>
