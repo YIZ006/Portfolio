@@ -163,27 +163,27 @@ window.PORTFOLIO_DATA = {
     {
       id: "shieldlink-keri-ai",
       featured: true,
-      title: "ShieldLink · Keri AI (Extension & Anti-Fraud Ecosystem)",
-      subtitle: { vi: "MoMo Tech Contest 2026", en: "MoMo Tech Contest 2026" },
+      title: "ShieldLink · Keri AI — Browser Extension & Anti-Fraud Ecosystem",
+      subtitle: { vi: "MoMo Tech Contest 2026 · shield-link.me", en: "MoMo Tech Contest 2026 · shield-link.me" },
       categories: ["AI & Data", "Full-Stack", "Mobile"],
       period: { vi: "11/2026 – 12/2026", en: "11/2026 – 12/2026" },
       role: { vi: "Team Leader — Đội BKHAUI", en: "Team Leader — Team BKHAUI" },
       liveUrl: "https://shield-link.me",
       repoUrl: "https://github.com/YIZ006", // TODO: update exact repo URL
       shortDesc: {
-        vi: "Hệ sinh thái trợ lý AI phòng chống lừa đảo trực tuyến & quét mã QR giả mạo (Extension MV3 + Mobile App + Dual Cloudflare Workers), dự thi MoMo Tech Contest 2026.",
-        en: "Anti-phishing & QR fraud detection AI ecosystem (MV3 Browser Extension + Android App + Dual Cloudflare Workers), built for MoMo Tech Contest 2026."
+        vi: "Tiện ích trình duyệt (Chrome/Edge MV3 Extension) & hệ sinh thái AI phòng chống lừa đảo trực tuyến, quét mã QR giả mạo (Dual-Flow) triển khai trực tiếp tại shield-link.me và Microsoft Edge Add-ons.",
+        en: "MV3 Browser Extension (Chrome/Edge) and Dual-Flow AI anti-phishing & QR fraud detection ecosystem live at shield-link.me and Microsoft Edge Add-ons."
       },
       highlights: {
         vi: [
-          "Xây dựng lõi @keri/ml Pure-TypeScript (LightGBM cho URL/SMS, bộ phân tích VietQR EMVCo & CRC-16, nhận diện IDN Homograph / giả mạo thương hiệu) chạy đồng nhất 0 ms trên cả Extension, Android và Cloudflare Workers.",
-          "Phát triển Browser Extension MV3 (WXT + TypeScript) cho Chrome/Edge: Domain X-Ray, Form Guard chống rò OTP, Hover Shield, Side Panel chat Keri AI và xuất miền Gmail qua QR tự hủy 5 phút.",
-          "Triển khai 2 backend Cloudflare Workers (Hono + D1 + KV + Workers AI + Cron) đồng bộ nguồn OSINT (Tín Nhiệm Mạng, PhishTank, OpenPhish, Tranco, OSV/KEV) và ứng dụng Android React Native + Kotlin Native."
+          "Phát triển Browser Extension MV3 (WXT + TypeScript) phát hành trên Edge Add-ons: Domain X-Ray (soi IDN Homograph / giả mạo thương hiệu), Form Guard chống rò OTP, Link Hover Shield, Side Panel chat Keri AI và xuất miền Gmail qua QR tự hủy 5 phút.",
+          "Xây dựng lõi @keri/ml Pure-TypeScript (LightGBM cho URL/SMS, phân tích VietQR EMVCo & CRC-16) chạy đồng nhất 0 ms trên Extension, Android và Cloudflare Workers.",
+          "Triển khai website giới thiệu & trạm dùng thử trực tuyến tại https://shield-link.me cùng 2 backend Cloudflare Workers (Hono + D1 + KV + Workers AI + Cron) và ứng dụng Android React Native + Kotlin."
         ],
         en: [
-          "Built shared @keri/ml Pure-TypeScript core (LightGBM URL/SMS models, VietQR EMVCo CRC-16 parser, IDN Homograph & brand corroboration) running identically across Extension, Android, and Cloudflare Workers.",
-          "Engineered an MV3 Browser Extension (WXT + TypeScript) for Chrome/Edge featuring Domain X-Ray, Form Guard, Link Hover Shield, Keri AI Side Panel, and 5-minute burn-after-read QR sync.",
-          "Deployed dual Cloudflare Workers backends (Hono + D1 + KV + Workers AI + Cron) ingesting OSINT feeds alongside a React Native + Kotlin Android companion app."
+          "Built an MV3 Browser Extension (WXT + TypeScript) published on Microsoft Edge Add-ons featuring Domain X-Ray (IDN Homograph detection), Form Guard, Link Hover Shield, Keri AI Side Panel, and 5-minute burn-after-read QR sync.",
+          "Engineered shared @keri/ml Pure-TypeScript core (LightGBM URL/SMS models, VietQR EMVCo CRC-16 parser) running identically across Extension, Android, and Cloudflare Workers.",
+          "Launched the live web sandbox at https://shield-link.me backed by dual Cloudflare Workers (Hono + D1 + KV + Workers AI + Cron) and a React Native + Kotlin Android companion app."
         ]
       },
       techStack: ["WXT / MV3 Extension", "TypeScript", "Cloudflare Workers (D1/KV)", "LightGBM (@keri/ml)", "React Native / Kotlin"]
@@ -324,31 +324,6 @@ window.PORTFOLIO_DATA = {
       techStack: ["PHP", "Laravel", "MySQL", "Gemini API", "Google reCAPTCHA"]
     },
     {
-      id: "valorant-db",
-      featured: false,
-      title: "Valorant Database Web App",
-      categories: ["Full-Stack"],
-      period: { vi: "11/2025 – 12/2025", en: "11/2025 – 12/2025" },
-      role: { vi: "Full-Stack Developer", en: "Full-Stack Developer" },
-      liveUrl: null,
-      repoUrl: "https://github.com/YIZ006", // TODO: update exact repo URL
-      shortDesc: {
-        vi: "Ứng dụng web tra cứu dữ liệu game Valorant với cơ sở dữ liệu quan hệ có cấu trúc và triển khai production trên đám mây.",
-        en: "Valorant game data lookup web application backed by a structured relational database and cloud production deployment."
-      },
-      highlights: {
-        vi: [
-          "Thiết kế lược đồ cơ sở dữ liệu quan hệ MySQL cho thông tin nhân vật, vũ khí và chỉ số trong game.",
-          "Xây dựng RESTful backend bằng Node.js / Express và triển khai lên nền tảng Railway."
-        ],
-        en: [
-          "Structured a relational MySQL schema for game agents, weapons, and metadata.",
-          "Built a Node.js / Express backend and deployed the production app on Railway."
-        ]
-      },
-      techStack: ["Node.js", "Express", "MySQL", "Railway"]
-    },
-    {
       id: "debian-homelab",
       featured: false,
       title: "Self-Hosted Debian Home Server & Network Lab",
@@ -374,31 +349,6 @@ window.PORTFOLIO_DATA = {
         ]
       },
       techStack: ["Debian Linux", "Docker", "AdGuard Home", "Local DNS", "Tailscale"]
-    },
-    {
-      id: "embedded-esp32-arduino",
-      featured: false,
-      title: "Embedded Systems & DIY Prototyping (ESP32 / Arduino)",
-      categories: ["Systems & Hardware"],
-      period: { vi: "2025 – 2026", en: "2025 – 2026" },
-      role: { vi: "Hardware & Firmware Tinkerer", en: "Hardware & Firmware Tinkerer" },
-      liveUrl: null,
-      repoUrl: "https://github.com/YIZ006", // TODO: update exact repo URL
-      shortDesc: {
-        vi: "Chuỗi dự án thực hành phần cứng và lập trình nhúng gắn với nền tảng Tự động hóa: điều khiển hiển thị đồ họa trên màn hình OLED và thử nghiệm mô hình hiển thị hologram kim tự tháp.",
-        en: "Hands-on hardware and embedded firmware prototyping aligned with Automation Engineering: OLED graphics rendering and pyramid hologram display rigs."
-      },
-      highlights: {
-        vi: [
-          "Lập trình vi điều khiển ESP32 và Arduino bằng C/C++ điều khiển màn hình OLED qua thư viện Adafruit_GFX / SSD1306.",
-          "Thử nghiệm cơ cấu hiển thị hologram kim tự tháp phục vụ trực quan hóa phần cứng."
-        ],
-        en: [
-          "Programmed ESP32 and Arduino microcontrollers in C/C++ driving OLED displays via Adafruit_GFX / SSD1306.",
-          "Prototyped pyramid hologram display setups for hardware visualization."
-        ]
-      },
-      techStack: ["ESP32", "Arduino", "C/C++", "OLED (Adafruit_GFX / SSD1306)"]
     }
   ],
 
